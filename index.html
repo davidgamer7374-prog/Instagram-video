@@ -1,203 +1,231 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bhains</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nursery Addition Practice</title>
 
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: #87ceeb;
-      overflow: hidden;
-    }
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f8ff;
+    text-align: center;
+  }
 
-    .scene {
-      width: 100%;
-      height: 100vh;
-      position: relative;
-      background: linear-gradient(#87ceeb 65%, #55a630 65%);
-    }
+  h1 {
+    color: #222;
+    margin-top: 25px;
+  }
 
-    /* Bhains */
-    .buffalo {
-      position: absolute;
-      left: 50%;
-      top: 48%;
-      transform: translate(-50%, -50%);
-      width: 420px;
-      height: 250px;
-    }
+  .box {
+    max-width: 500px;
+    margin: 20px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #bbb;
+  }
 
-    .body {
-      position: absolute;
-      width: 300px;
-      height: 150px;
-      background: #222;
-      border-radius: 50%;
-      left: 70px;
-      top: 50px;
-    }
+  .question {
+    font-size: 42px;
+    font-weight: bold;
+    margin: 25px;
+  }
 
-    .head {
-      position: absolute;
-      width: 125px;
-      height: 135px;
-      background: #1b1b1b;
-      border-radius: 48% 45% 45% 50%;
-      left: 0;
-      top: 55px;
-    }
+  input {
+    width: 120px;
+    padding: 12px;
+    font-size: 28px;
+    text-align: center;
+    border: 3px solid #777;
+    border-radius: 12px;
+  }
 
-    .eye {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      background: white;
-      border-radius: 50%;
-      top: 35px;
-      left: 25px;
-    }
+  button {
+    margin: 15px 5px;
+    padding: 12px 22px;
+    font-size: 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+  }
 
-    .eye::after {
-      content: "";
-      position: absolute;
-      width: 6px;
-      height: 6px;
-      background: black;
-      border-radius: 50%;
-      left: 4px;
-      top: 4px;
-    }
+  #check {
+    background: #4caf50;
+    color: white;
+  }
 
-    .horn {
-      position: absolute;
-      width: 75px;
-      height: 35px;
-      border: 12px solid #eee;
-      border-bottom: 0;
-      border-radius: 70px 70px 0 0;
-      top: 25px;
-    }
+  #next {
+    background: #2196f3;
+    color: white;
+  }
 
-    .horn.left {
-      left: -35px;
-      transform: rotate(-25deg);
-    }
+  #message {
+    font-size: 24px;
+    font-weight: bold;
+    min-height: 35px;
+  }
 
-    .horn.right {
-      left: 80px;
-      transform: rotate(25deg);
-    }
-
-    .nose {
-      position: absolute;
-      width: 85px;
-      height: 45px;
-      background: #555;
-      border-radius: 50%;
-      left: -10px;
-      top: 100px;
-    }
-
-    .nostril {
-      position: absolute;
-      width: 12px;
-      height: 8px;
-      background: #111;
-      border-radius: 50%;
-      top: 18px;
-    }
-
-    .nostril.one {
-      left: 20px;
-    }
-
-    .nostril.two {
-      right: 20px;
-    }
-
-    .leg {
-      position: absolute;
-      width: 35px;
-      height: 100px;
-      background: #191919;
-      border-radius: 20px;
-      top: 155px;
-    }
-
-    .leg.one { left: 110px; }
-    .leg.two { left: 180px; }
-    .leg.three { left: 270px; }
-    .leg.four { left: 325px; }
-
-    .tail {
-      position: absolute;
-      width: 90px;
-      height: 15px;
-      border-top: 8px solid #222;
-      border-radius: 50%;
-      right: -20px;
-      top: 85px;
-      transform: rotate(-25deg);
-    }
-
-    .grass {
-      position: absolute;
-      bottom: 0;
-      width: 100%;
-      height: 35%;
-      background: #55a630;
-    }
-
-    h1 {
-      position: absolute;
-      top: 20px;
-      width: 100%;
-      text-align: center;
-      font-family: Arial, sans-serif;
-      color: white;
-      text-shadow: 2px 2px 5px #000;
-    }
-  </style>
+  #score {
+    font-size: 20px;
+  }
+</style>
 </head>
 
 <body>
 
-  <div class="scene">
-    <h1>🐃 मेरी भैंस</h1>
+<h1>🧒 Nursery Addition Practice</h1>
 
-    <div class="buffalo">
+<div class="box">
 
-      <div class="body"></div>
+  <div id="number">Question 1 of 20</div>
 
-      <div class="head">
-        <div class="horn left"></div>
-        <div class="horn right"></div>
-
-        <div class="eye"></div>
-
-        <div class="nose">
-          <div class="nostril one"></div>
-          <div class="nostril two"></div>
-        </div>
-      </div>
-
-      <div class="leg one"></div>
-      <div class="leg two"></div>
-      <div class="leg three"></div>
-      <div class="leg four"></div>
-
-      <div class="tail"></div>
-
-    </div>
-
-    <div class="grass"></div>
+  <div class="question" id="question">
+    1 + 2 = ?
   </div>
+
+  <input
+    type="number"
+    id="answer"
+    inputmode="numeric"
+    autocomplete="off"
+    placeholder="?"
+  >
+
+  <br>
+
+  <button id="check" onclick="checkAnswer()">
+    ✅ Check
+  </button>
+
+  <button id="next" onclick="nextQuestion()">
+    ➡️ Next
+  </button>
+
+  <div id="message"></div>
+
+  <div id="score">
+    ⭐ Score: 0
+  </div>
+
+</div>
+
+<script>
+
+const questions = [
+  [1,2],
+  [2,3],
+  [1,4],
+  [3,2],
+  [4,1],
+  [2,2],
+  [5,1],
+  [3,3],
+  [1,5],
+  [4,2],
+  [2,4],
+  [5,2],
+  [3,4],
+  [1,6],
+  [4,3],
+  [2,5],
+  [6,1],
+  [3,5],
+  [2,6],
+  [4,4]
+];
+
+let current = 0;
+let score = 0;
+let checked = false;
+
+function showQuestion() {
+  const a = questions[current][0];
+  const b = questions[current][1];
+
+  document.getElementById("number").innerText =
+    "Question " + (current + 1) + " of " + questions.length;
+
+  document.getElementById("question").innerText =
+    a + " + " + b + " = ?";
+
+  document.getElementById("answer").value = "";
+  document.getElementById("message").innerText = "";
+  checked = false;
+
+  document.getElementById("answer").focus();
+}
+
+function checkAnswer() {
+  if (checked) return;
+
+  const answer = document.getElementById("answer").value;
+
+  if (answer === "") {
+    document.getElementById("message").innerText =
+      "✏️ पहले उत्तर लिखो!";
+    return;
+  }
+
+  const correct =
+    questions[current][0] + questions[current][1];
+
+  if (Number(answer) === correct) {
+    document.getElementById("message").innerText =
+      "🎉 बहुत बढ़िया! सही उत्तर!";
+    score++;
+    document.getElementById("score").innerText =
+      "⭐ Score: " + score;
+    checked = true;
+  } else {
+    document.getElementById("message").innerText =
+      "😊 फिर से कोशिश करो!";
+  }
+}
+
+function nextQuestion() {
+
+  if (current < questions.length - 1) {
+    current++;
+    showQuestion();
+  } else {
+
+    document.getElementById("question").innerText =
+      "🎊 Practice Complete!";
+
+    document.getElementById("number").innerText =
+      "आपका Final Score";
+
+    document.getElementById("message").innerText =
+      "⭐ " + score + " / " + questions.length;
+
+    document.getElementById("answer").style.display = "none";
+    document.getElementById("check").style.display = "none";
+    document.getElementById("next").innerText = "🔄 Restart";
+
+    document.getElementById("next").onclick = function() {
+      current = 0;
+      score = 0;
+      document.getElementById("answer").style.display = "inline-block";
+      document.getElementById("check").style.display = "inline-block";
+      document.getElementById("next").innerText = "➡️ Next";
+      document.getElementById("next").onclick = nextQuestion;
+      document.getElementById("score").innerText = "⭐ Score: 0";
+      showQuestion();
+    };
+  }
+}
+
+document.getElementById("answer").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    checkAnswer();
+  }
+});
+
+showQuestion();
+
+</script>
 
 </body>
 </html>
