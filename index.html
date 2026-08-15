@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bhains</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #87ceeb;
+      overflow: hidden;
+    }
+
+    .scene {
+      width: 100%;
+      height: 100vh;
+      position: relative;
+      background: linear-gradient(#87ceeb 65%, #55a630 65%);
+    }
+
+    /* Bhains */
+    .buffalo {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%);
+      width: 420px;
+      height: 250px;
+    }
+
+    .body {
+      position: absolute;
+      width: 300px;
+      height: 150px;
+      background: #222;
+      border-radius: 50%;
+      left: 70px;
+      top: 50px;
+    }
+
+    .head {
+      position: absolute;
+      width: 125px;
+      height: 135px;
+      background: #1b1b1b;
+      border-radius: 48% 45% 45% 50%;
+      left: 0;
+      top: 55px;
+    }
+
+    .eye {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: white;
+      border-radius: 50%;
+      top: 35px;
+      left: 25px;
+    }
+
+    .eye::after {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: black;
+      border-radius: 50%;
+      left: 4px;
+      top: 4px;
+    }
+
+    .horn {
+      position: absolute;
+      width: 75px;
+      height: 35px;
+      border: 12px solid #eee;
+      border-bottom: 0;
+      border-radius: 70px 70px 0 0;
+      top: 25px;
+    }
+
+    .horn.left {
+      left: -35px;
+      transform: rotate(-25deg);
+    }
+
+    .horn.right {
+      left: 80px;
+      transform: rotate(25deg);
+    }
+
+    .nose {
+      position: absolute;
+      width: 85px;
+      height: 45px;
+      background: #555;
+      border-radius: 50%;
+      left: -10px;
+      top: 100px;
+    }
+
+    .nostril {
+      position: absolute;
+      width: 12px;
+      height: 8px;
+      background: #111;
+      border-radius: 50%;
+      top: 18px;
+    }
+
+    .nostril.one {
+      left: 20px;
+    }
+
+    .nostril.two {
+      right: 20px;
+    }
+
+    .leg {
+      position: absolute;
+      width: 35px;
+      height: 100px;
+      background: #191919;
+      border-radius: 20px;
+      top: 155px;
+    }
+
+    .leg.one { left: 110px; }
+    .leg.two { left: 180px; }
+    .leg.three { left: 270px; }
+    .leg.four { left: 325px; }
+
+    .tail {
+      position: absolute;
+      width: 90px;
+      height: 15px;
+      border-top: 8px solid #222;
+      border-radius: 50%;
+      right: -20px;
+      top: 85px;
+      transform: rotate(-25deg);
+    }
+
+    .grass {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 35%;
+      background: #55a630;
+    }
+
+    h1 {
+      position: absolute;
+      top: 20px;
+      width: 100%;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      color: white;
+      text-shadow: 2px 2px 5px #000;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="scene">
+    <h1>🐃 मेरी भैंस</h1>
+
+    <div class="buffalo">
+
+      <div class="body"></div>
+
+      <div class="head">
+        <div class="horn left"></div>
+        <div class="horn right"></div>
+
+        <div class="eye"></div>
+
+        <div class="nose">
+          <div class="nostril one"></div>
+          <div class="nostril two"></div>
+        </div>
+      </div>
+
+      <div class="leg one"></div>
+      <div class="leg two"></div>
+      <div class="leg three"></div>
+      <div class="leg four"></div>
+
+      <div class="tail"></div>
+
+    </div>
+
+    <div class="grass"></div>
+  </div>
+
+</body>
+</html>
